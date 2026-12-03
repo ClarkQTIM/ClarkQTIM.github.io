@@ -59,43 +59,88 @@ title: Ophthalmology | Christopher Clark
   <!-- REGISTRATION -->
   <section class="ophth-section" id="registration">
 
-    <h2>Image Registration</h2>
+  <h2>Image Registration</h2>
 
-    <p>
-      Image registration establishes spatial correspondence
-      between images acquired at different times or from
-      different viewpoints. This supports longitudinal
-      comparisons, anatomical alignment, and image mosaicking.
-    </p>
+  <p>
+    Image registration establishes spatial correspondence
+    between images acquired at different times or under
+    different imaging conditions.
+  </p>
 
-    <div class="ophth-figure-grid">
+  <p>
+    My research has involved several years of collaborative
+    work on retinal image alignment, as well as ongoing
+    research into registration of cervical image sequences.
+  </p>
 
-      <div class="ophth-placeholder">
-        <span>Figure 1</span>
-        <strong>Original image pair</strong>
-        <small>Image to be added</small>
-      </div>
+  <h3>Longitudinal Retinal Image Registration</h3>
 
-      <div class="ophth-placeholder">
-        <span>Figure 2</span>
-        <strong>Registration result</strong>
-        <small>Image to be added</small>
-      </div>
+  <p>
+    One outcome of our collaborative research is
+    <strong>EyeLiner</strong>, a deep-learning registration
+    framework led and primarily developed by my colleague
+    Advaith Veturi. I contributed to the broader registration
+    research effort and to the published study.
+  </p>
 
-    </div>
+  <div class="ophth-figure-grid">
 
-    <p class="ophth-caption">
-      Examples of image alignment and registration.
-      Figures and detailed results coming soon.
-    </p>
+    <figure class="ophth-research-figure">
+      <img
+        src="{{ '/assets/images/ophthalmology/reg_pipeline.png' | relative_url }}"
+        alt="EyeLiner registration pipeline"
+        loading="lazy"
+      >
+      <figcaption>
+        <strong>EyeLiner registration pipeline.</strong>
+        Segmentation of retinal vessels and optic disc,
+        anatomical keypoint matching using SuperPoint and
+        LightGlue, and thin-plate spline registration.
+        From Figure 2, Veturi et al. (2025).
+      </figcaption>
+    </figure>
 
-    <p>
-      <a href="https://doi.org/10.1016/j.xops.2024.100664">
-        Related publication: EyeLiner →
-      </a>
-    </p>
+    <figure class="ophth-research-figure">
+      <img
+        src="{{ '/assets/images/ophthalmology/registration.png' | relative_url }}"
+        alt="SIGF longitudinal retinal image registration results"
+        loading="lazy"
+      >
+      <figcaption>
+        <strong>Longitudinal retinal image alignment.</strong>
+        Three examples from the SIGF dataset showing
+        fixed images, moving images, registered results,
+        and checkerboard comparisons before and after
+        alignment.
+        From Figure 3B, Veturi et al. (2025).
+      </figcaption>
+    </figure>
 
-  </section>
+  </div>
+
+  <p>
+    <strong>Related publication:</strong>
+    Veturi YA, et al.
+    <em>EyeLiner: A Deep Learning Pipeline for Longitudinal
+    Image Registration Using Fundus Landmarks.</em>
+    Ophthalmology Science. 2025;5(2):100664.
+    <a href="https://doi.org/10.1016/j.xops.2024.100664">
+      Read paper &rarr;
+    </a>
+  </p>
+
+  <h3>Cervical Image Registration</h3>
+
+  <p>
+    My ongoing work also investigates spatial alignment
+    of cervical images, particularly within time-series
+    acquired during colposcopy. Registration helps maintain
+    correspondence between anatomical regions over time,
+    supporting temporal analysis and more consistent
+    downstream model evaluation.
+  </p>
+
+</section>
 
   <!-- UNCERTAINTY QUANTIFICATION -->
   <section class="ophth-section" id="uncertainty">
