@@ -18,43 +18,82 @@ title: Ophthalmology | Christopher Clark
   <!-- SEGMENTATION -->
   <section class="ophth-section" id="segmentation">
 
-    <h2>Segmentation</h2>
+  <h2>Segmentation</h2>
 
-    <p>
-      Image segmentation identifies anatomical structures and
-      disease-associated regions in ophthalmic images.
-      Our work investigates deep-learning approaches across
-      multiple imaging modalities and clinical applications.
-    </p>
+  <p>
+    Image segmentation identifies anatomical structures and
+    disease-relevant regions in ophthalmic images.
+  </p>
 
-    <div class="ophth-figure-grid">
+  <p>
+    My work in this area includes collaborative research on
+    optic disc and cup segmentation, as well as ongoing work
+    on related ophthalmic segmentation problems.
+  </p>
 
-      <div class="ophth-placeholder">
-        <span>Figure 1</span>
-        <strong>Original image</strong>
-        <small>Image to be added</small>
-      </div>
+  <h3>Optic Disc and Cup Segmentation</h3>
 
-      <div class="ophth-placeholder">
-        <span>Figure 2</span>
-        <strong>Segmentation overlay</strong>
-        <small>Image to be added</small>
-      </div>
+  <p>
+    One collaborative outcome of this work is a published AI
+    pipeline for optic disc and cup segmentation of fundus
+    images, externally validated using optical coherence
+    tomography (OCT). This project was led by collaborators
+    in our group, and I contributed to the broader
+    segmentation and image-analysis research effort.
+  </p>
 
-    </div>
+  <div class="ophth-figure-grid">
 
-    <p class="ophth-caption">
-      Examples of ophthalmic image segmentation.
-      Figures and detailed results coming soon.
-    </p>
+    <figure class="ophth-research-figure">
+      <img
+        src="{{ '/assets/images/ophthalmology/seg_pipeline.png' | relative_url }}"
+        alt="Pipeline for optic disc and cup segmentation showing localization, cropping, segmentation, and recovery on the original fundus image"
+        loading="lazy"
+      >
+      <figcaption>
+        <strong>Optic disc and cup segmentation pipeline.</strong>
+        A detection model first localizes the optic nerve head,
+        after which the image is cropped and passed to a
+        segmentation model. The predicted segmentation is then
+        recovered onto the original fundus image.
+        From Figure 1, Kinder et al. (2025).
+      </figcaption>
+    </figure>
 
-    <p>
-      <a href="https://doi.org/10.1167/tvst.14.6.30">
-        Related publication: Optic cup and disc segmentation →
-      </a>
-    </p>
+    <figure class="ophth-research-figure">
+      <img
+        src="{{ '/assets/images/ophthalmology/seg_progression.png' | relative_url }}"
+        alt="Longitudinal example of optic disc and cup segmentation showing increasing vertical cup-to-disc ratio over time"
+        loading="lazy"
+      >
+      <figcaption>
+        <strong>Longitudinal glaucomatous progression.</strong>
+        A longitudinal example showing segmentation masks,
+        fundus images, and vertical cup-to-disc ratio (VCDR)
+        measurements over time. The increasing cup size
+        relative to the optic disc corresponds to progressive
+        glaucomatous change and increasing VCDR.
+        From Figure 4, Kinder et al. (2025).
+      </figcaption>
+    </figure>
 
-  </section>
+  </div>
+
+  <p>
+    <strong>Related publication:</strong>
+    Kinder S, McNamara S, Clark C, Bearce B, Thakuria U,
+    Veturi YA, Deitz G, de Carlo Forest TE, Mandava N,
+    Kahook MY, Singh P, Kalpathy-Cramer J.
+    <em>Optic cup and disc segmentation of fundus images using
+    artificial intelligence externally validated with optical
+    coherence tomography measurements.</em>
+    Transl Vis Sci Technol. 2025;14(6):30.
+    <a href="https://doi.org/10.1167/tvst.14.6.30">
+      Read paper &rarr;
+    </a>
+  </p>
+
+</section>
 
   <!-- REGISTRATION -->
   <section class="ophth-section" id="registration">
