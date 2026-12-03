@@ -488,3 +488,63 @@
   citation: 'Zhou S, Silvasstar J, Clark C, Salyers AJ, Chavez C, Bull SS. An artificially intelligent,
     natural language processing chatbot designed to promote COVID-19 vaccination: a proof-of-concept pilot
     study. Digit Health. 2023 Mar 5;9:20552076231155679. doi:10.1177/20552076231155679.'
+
+- id: risk-based-screening-2026
+  title: "Scientific principles guiding risk-based cervical cancer screening in resource-limited settings"
+  year: 2026
+  publication_date: "2026-11-17"
+  type: "Journal Article"
+  first_author: false
+  status: "Published"
+
+  authors:
+    - "Schiffman M"
+    - "Campos N"
+    - "Inturrisi F"
+    - "Befano B"
+    - "Egemen D"
+    - "Rodriguez AC"
+    - "Kalpathy-Cramer J"
+    - "Desai K"
+    - "Clark C"
+    - "Lewis L"
+    - "Prieto I"
+    - "Ribeiro A"
+    - "Bello IM"
+    - "Yeates K"
+    - "Cremer M"
+    - "Pathak R"
+    - "Norris T"
+    - "QuXInfeng S"
+    - "Ramshankar V"
+    - "Wu R"
+    - "Somaya D"
+    - "Boyd-Morin J"
+    - "Masch R"
+    - "Madhivanan P"
+    - "Belinson S"
+    - "Belinson J"
+    - "de Sanjosé S"
+
+  venue: "Infectious Agents and Cancer"
+  doi: "10.1186/s13027-026-00825-9"
+  publication_url: "https://doi.org/10.1186/s13027-026-00825-9"
+
+  citation: >-
+    Schiffman M, Campos N, Inturrisi F, Befano B, Egemen D,
+    Rodriguez AC, Kalpathy-Cramer J, Desai K, Clark C, Lewis L,
+    Prieto I, Ribeiro A, Bello IM, Yeates K, Cremer M, Pathak R,
+    Norris T, QuXInfeng S, Ramshankar V, Wu R, Somaya D,
+    Boyd-Morin J, Masch R, Madhivanan P, Belinson S, Belinson J,
+    de Sanjosé S. Scientific principles guiding risk-based cervical
+    cancer screening in resource-limited settings.
+    Infect Agents Cancer. 2026 Nov 17.
+    doi:10.1186/s13027-026-00825-9.
+
+  abstract: >-
+    This article discusses scientific principles for developing
+    risk-based cervical cancer screening strategies in
+    resource-limited settings, emphasizing the use of
+    cervical precancer risk to inform screening and management.
+
+  abstract_is_summary: true
