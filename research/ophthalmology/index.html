@@ -184,42 +184,66 @@ title: Ophthalmology | Christopher Clark
   <!-- UNCERTAINTY QUANTIFICATION -->
   <section class="ophth-section" id="uncertainty">
 
-    <h2>Uncertainty Quantification</h2>
+  <h2>Uncertainty Quantification</h2>
 
-    <p>
-      Predictive uncertainty is an important consideration
-      in clinical machine learning. Our research investigates
-      uncertainty estimation and its use in training,
-      evaluation, and interpretation of segmentation models.
-    </p>
+  <p>
+    Uncertainty quantification (UQ) provides a way to
+    characterize how uncertain a model is about its
+    predictions. In image segmentation, uncertainty can
+    be estimated at the pixel level, producing spatial
+    maps that highlight regions where predictions
+    are less certain.
+  </p>
 
-    <div class="ophth-figure-grid">
+  <p>
+    The examples below illustrate several approaches
+    to uncertainty estimation across different
+    ophthalmic imaging tasks.
+  </p>
 
-      <div class="ophth-placeholder">
-        <span>Figure 1</span>
-        <strong>Model prediction</strong>
-        <small>Image to be added</small>
-      </div>
+  <figure class="ophth-research-figure ophth-fullwidth-figure">
 
-      <div class="ophth-placeholder">
-        <span>Figure 2</span>
-        <strong>Uncertainty map</strong>
-        <small>Image to be added</small>
-      </div>
+    <img
+      src="{{ '/assets/images/ophthalmology/uq_seg.png' | relative_url }}"
+      alt="Uncertainty maps showing optic cup, geographic atrophy, and foveal avascular zone segmentation at early and late training stages"
+      loading="lazy"
+    >
 
-    </div>
+    <figcaption>
+      <strong>
+        Visualizing uncertainty in ophthalmic segmentation.
+      </strong>
+      Representative uncertainty maps for three segmentation
+      tasks: optic cup (CUP), geographic atrophy (GA), and
+      foveal avascular zone (FAZ). Original images and
+      ground-truth masks are shown alongside pixel-level
+      uncertainty estimates derived from predictive entropy,
+      variance, and conformal prediction. Early and late
+      training maps illustrate how different uncertainty
+      estimation methods highlight different image regions.
 
-    <p class="ophth-caption">
-      Examples of uncertainty-aware ophthalmic segmentation.
-      Figures and detailed results coming soon.
-    </p>
+      <br><br>
 
-    <p>
-      <a href="/research/ophthalmology/uat/">
-        Explore: Uncertainty-Aware Training →
-      </a>
-    </p>
+      Figure 8 from Clark et al.,
+      <em>Translational Vision Science &amp; Technology</em>
+      (2026).
+    </figcaption>
 
-  </section>
+  </figure>
+
+  <p>
+    <strong>Related publication:</strong>
+    Clark CW, Kinder S, Nebbia G, Veturi YA, McNamara S,
+    Manoharan N, Forest T, Kahook M, Mandava N, Singh P,
+    Kalpathy-Cramer J.
+    <em>Uncertainty-aware training for ophthalmic
+    segmentation using MedSAM.</em>
+    Transl Vis Sci Technol. 2026;15(2):19.
+    <a href="https://doi.org/10.1167/tvst.15.2.19">
+      Read paper &rarr;
+    </a>
+  </p>
+
+</section>
 
 </div>
