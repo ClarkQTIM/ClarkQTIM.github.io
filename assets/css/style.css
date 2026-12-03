@@ -645,3 +645,46 @@ a {
   color: #657080;
 }
 
+
+
+/* Cervical featured project layout */
+
+.cervical-research-page {
+  max-width: 900px;
+}
+
+.cervical-project {
+  margin: 42px 0;
+  padding: 30px 0;
+  border-top: 1px solid #dce2e8;
+}
+
+.cervical-project h2 {
+  margin-top: 8px;
+  margin-bottom: 18px;
+}
+
+.cervical-project p {
+  max-width: 780px;
+}
+
+.cervical-project-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #667b92;
+}
+
+.cervical-project-meta {
+  font-size: 0.88rem;
+  color: #657080;
+  font-style: italic;
+}
+
+@media (max-width: 650px) {
+  .cervical-project {
+    margin: 30px 0;
+    padding: 22px 0;
+  }
+}
