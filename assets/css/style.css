@@ -342,3 +342,30 @@ a {
   color: var(--muted);
   line-height: 1.8;
 }
+
+/* Homepage profile photograph */
+.hero-with-photo {
+  max-width: 100%;
+  display: flow-root;
+}
+
+.hero-headshot {
+  float: right;
+  display: block;
+  width: clamp(190px, 26vw, 260px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 0 0 24px 40px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+}
+
+@media (max-width: 700px) {
+  .hero-headshot {
+    float: none;
+    width: min(240px, 70%);
+    margin: 0 0 28px;
+  }
+}
+
