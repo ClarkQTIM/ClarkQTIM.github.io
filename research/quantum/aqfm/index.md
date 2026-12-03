@@ -26,8 +26,6 @@ $$
 
 then the correct decision boundary is circular, rather than a straight line.
 
-![Three-dimensional bowl representing x1 squared plus x2 squared]({{ '/assets/images/aqfm/aqfm_bowl.png' | relative_url }})
-*The bowl $f(x_1,x_2)=x_1^2+x_2^2$; a fixed height corresponds to a circular boundary in the input plane.*
 
 Ordinary logistic regression on the two raw inputs learns a score
 
@@ -50,8 +48,6 @@ $$
 
 but its boundary in the original $x_1,x_2$ plane can now be **quadratic**. The circular boundary becomes representable.
 
-![Side-by-side linear and polynomial logistic regression decision boundaries]({{ '/assets/images/aqfm/aqfm_polynomial_example.png' | relative_url }})
-*Illustrative synthetic example: a raw linear classifier cannot represent the circular decision boundary, while a degree-two expansion can. The reported training accuracies are for this generated example, not an AQFM experiment.*
 
 **The takeaway:** a feature map can make a problem easy for a simple classifier, even when that same classifier fails on the original inputs.
 

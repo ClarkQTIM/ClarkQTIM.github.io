@@ -3,51 +3,103 @@ layout: default
 title: Quantum Computing | Christopher Clark
 ---
 
-<section class="research-category">
+<div class="quantum-research-page">
 
-  <p><a href="/research/">← Research</a></p>
+  <p><a href="{{ '/research/' | relative_url }}">← Research</a></p>
 
-  <h1>Quantum Computing</h1>
+  <h1>Quantum Computing &amp; Machine Learning</h1>
 
   <p class="lead">
-    Research exploring quantum algorithms, feature
-    representations, and quantum-inspired machine learning.
+    Exploring quantum dynamics, representation learning,
+    and quantum algorithms for scientific and
+    machine-learning problems.
   </p>
 
-  <h2>Projects</h2>
+  <!-- ANNEALING -->
+  <section class="quantum-section" id="annealing">
 
-  <div class="card-grid">
+    <h2>Annealing Dynamics</h2>
 
-    <a class="research-card" href="/research/quantum/qvr/">
-      <p class="eyebrow">QUANTUM MACHINE LEARNING</p>
-      <h3>Quantum Variational Rewinding</h3>
-      <p>
-        Quantum-inspired representations and spectral
-        analysis of temporal data.
-      </p>
-      <span>Explore project →</span>
-    </a>
+    <p>
+      Investigating how quantum dynamics can construct useful
+      feature representations for classical machine-learning
+      tasks, and how annealing timescales, Hamiltonian structure,
+      and measurement observables influence those representations.
+    </p>
 
-    <a class="research-card" href="/research/quantum/aqfm/">
-      <p class="eyebrow">QUANTUM FEATURE MAPS</p>
-      <h3>Annealed Quantum Feature Maps</h3>
-      <p>
-        Quantum Hamiltonian dynamics and measurement-based
-        feature extraction for machine learning.
-      </p>
-      <span>Explore project →</span>
-    </a>
+    <div class="quantum-equation">
+      $$
+      H(t;x) =
+      [1-s(t)]H_{\mathrm{init}}
+      +s(t)H_{\mathrm{data}}(x)
+      $$
+    </div>
 
-    <a class="research-card" href="/research/quantum/learned-oracles/">
-      <p class="eyebrow">QUANTUM ALGORITHMS</p>
-      <h3>Learned Oracles for Subset Selection Speedup</h3>
-      <p>
-        Learned oracle constructions for quantum
-        search and combinatorial optimization.
-      </p>
-      <span>Explore project →</span>
-    </a>
+    <p>
+      <a href="{{ '/research/quantum/aqfm/' | relative_url }}">
+        Explore Annealed Quantum Feature Maps →
+      </a>
+    </p>
 
-  </div>
+  </section>
 
-</section>
+  <!-- QUANTUM SEARCH -->
+  <section class="quantum-section" id="quantum-search">
+
+    <h2>Quantum Search Speedups</h2>
+
+    <p>
+      Exploring learned surrogate models as coherent quantum
+      oracles for combinatorial search and optimization.
+      The central question is whether theoretical query
+      advantages can survive the practical costs of oracle
+      implementation.
+    </p>
+
+    <div class="quantum-equation">
+      $$
+      O(2^d)
+      \quad\longrightarrow\quad
+      O(2^{d/2})
+      $$
+    </div>
+
+    <p class="quantum-note">
+      Exhaustive classical evaluations versus idealized
+      quantum oracle-query complexity.
+    </p>
+
+    <p>
+      <a href="{{ '/research/quantum/learned-oracles/' | relative_url }}">
+        Explore Quantum Search with Learned Oracles →
+      </a>
+    </p>
+
+  </section>
+
+  <!-- QVR -->
+  <section class="quantum-section" id="qvr">
+
+    <h2>Quantum Variational Rewinding</h2>
+
+    <p>
+      Investigating quantum-inspired methods for representing
+      temporal data, with particular attention to quantum-state
+      structure, measurement choices, and spectral information.
+    </p>
+
+    <p>
+      Current work examines the behavior and limitations
+      of these representations across different time-series
+      learning problems.
+    </p>
+
+    <p>
+      <a href="{{ '/research/quantum/qvr/' | relative_url }}">
+        Explore Quantum Variational Rewinding →
+      </a>
+    </p>
+
+  </section>
+
+</div>

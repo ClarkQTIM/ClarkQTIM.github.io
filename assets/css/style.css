@@ -545,3 +545,49 @@ a {
   }
 }
 
+
+
+/* Quantum research landing page */
+
+.quantum-research-page {
+  max-width: 950px;
+}
+
+.quantum-section {
+  margin-top: 60px;
+  padding-top: 25px;
+  border-top: 1px solid #dce2e8;
+}
+
+.quantum-section h2 {
+  margin-bottom: 18px;
+}
+
+.quantum-section > p {
+  max-width: 780px;
+}
+
+.quantum-equation {
+  margin: 28px 0;
+  padding: 20px;
+  background: #f7f9fc;
+  border-radius: 12px;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.quantum-note {
+  font-size: 0.85rem;
+  color: #657080;
+  font-style: italic;
+}
+
+@media (max-width: 650px) {
+  .quantum-section {
+    margin-top: 40px;
+  }
+
+  .quantum-equation {
+    padding: 12px;
+  }
+}
