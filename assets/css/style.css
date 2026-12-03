@@ -468,3 +468,80 @@ a {
   }
 }
 
+
+/* ---------------------------------------
+   Cervical research landing page
+--------------------------------------- */
+
+.cervical-research-page {
+  max-width: 950px;
+}
+
+.cervical-section {
+  margin-top: 60px;
+  padding-top: 25px;
+  border-top: 1px solid #dce2e8;
+}
+
+.cervical-section h2 {
+  margin-bottom: 18px;
+}
+
+.cervical-section > p {
+  max-width: 780px;
+}
+
+.cervical-figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.cervical-placeholder {
+  min-height: 220px;
+  padding: 25px;
+  border: 2px dashed #d4d9e0;
+  border-radius: 12px;
+  background: #f7f9fc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  color: #657080;
+}
+
+.cervical-placeholder span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.cervical-placeholder strong {
+  font-size: 1rem;
+  color: #394b60;
+}
+
+.cervical-placeholder small {
+  font-size: 0.85rem;
+}
+
+.cervical-caption {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #657080;
+  margin-top: 12px;
+}
+
+@media (max-width: 650px) {
+  .cervical-figure-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cervical-placeholder {
+    min-height: 170px;
+  }
+}
+
