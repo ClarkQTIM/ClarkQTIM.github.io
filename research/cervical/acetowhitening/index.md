@@ -166,7 +166,7 @@ The agreement categories are:
 
 <figure class="cervical-research-figure cervical-narrow-figure">
   <img
-    src="{{ '/assets/images/cervical/acetowhitening_inference.png' | relative_url }}"
+    src="{{ '/assets/images/cervical/acetowhitening_inference_full_figure.png' | relative_url }}"
     alt="Expert annotation agreement maps compared with machine-learning-generated synthetic agreement maps"
     loading="lazy"
   >

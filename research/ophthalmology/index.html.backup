@@ -1,0 +1,225 @@
+---
+layout: default
+title: Ophthalmology | Christopher Clark
+---
+
+<div class="ophthalmology-page">
+
+  <p><a href="/research/">← Research</a></p>
+
+  <h1>Ophthalmic Artificial Intelligence</h1>
+
+  <p class="lead">
+    Research in medical image analysis, with an emphasis on
+    segmentation, image registration, and uncertainty
+    quantification.
+  </p>
+
+  <!-- SEGMENTATION -->
+  <section class="ophth-section" id="segmentation">
+
+  <h2>Segmentation</h2>
+
+  <p>
+    Image segmentation identifies anatomical structures and
+    disease-relevant regions in ophthalmic images.
+  </p>
+
+  <p>
+    My work in this area includes collaborative research on
+    optic disc and cup segmentation, as well as ongoing work
+    on related ophthalmic segmentation problems.
+  </p>
+
+  <h3>Optic Disc and Cup Segmentation</h3>
+
+  <p>
+    One collaborative outcome of this work is a published AI
+    pipeline for optic disc and cup segmentation of fundus
+    images, externally validated using optical coherence
+    tomography (OCT). This project was led by collaborators
+    in our group, and I contributed to the broader
+    segmentation and image-analysis research effort.
+  </p>
+
+  <div class="ophth-figure-grid">
+
+    <figure class="ophth-research-figure">
+      <img
+        src="{{ '/assets/images/ophthalmology/seg_pipeline.png' | relative_url }}"
+        alt="Pipeline for optic disc and cup segmentation showing localization, cropping, segmentation, and recovery on the original fundus image"
+        loading="lazy"
+      >
+      <figcaption>
+        <strong>Optic disc and cup segmentation pipeline.</strong>
+        A detection model first localizes the optic nerve head,
+        after which the image is cropped and passed to a
+        segmentation model. The predicted segmentation is then
+        recovered onto the original fundus image.
+        From Figure 1, Kinder et al. (2025).
+      </figcaption>
+    </figure>
+
+    <figure class="ophth-research-figure">
+      <img
+        src="{{ '/assets/images/ophthalmology/seg_progression.png' | relative_url }}"
+        alt="Longitudinal example of optic disc and cup segmentation showing increasing vertical cup-to-disc ratio over time"
+        loading="lazy"
+      >
+      <figcaption>
+        <strong>Longitudinal glaucomatous progression.</strong>
+        A longitudinal example showing segmentation masks,
+        fundus images, and vertical cup-to-disc ratio (VCDR)
+        measurements over time. The increasing cup size
+        relative to the optic disc corresponds to progressive
+        glaucomatous change and increasing VCDR.
+        From Figure 4, Kinder et al. (2025).
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <p>
+    <strong>Related publication:</strong>
+    Kinder S, McNamara S, Clark C, Bearce B, Thakuria U,
+    Veturi YA, Deitz G, de Carlo Forest TE, Mandava N,
+    Kahook MY, Singh P, Kalpathy-Cramer J.
+    <em>Optic cup and disc segmentation of fundus images using
+    artificial intelligence externally validated with optical
+    coherence tomography measurements.</em>
+    Transl Vis Sci Technol. 2025;14(6):30.
+    <a href="https://doi.org/10.1167/tvst.14.6.30">
+      Read paper &rarr;
+    </a>
+  </p>
+
+</section>
+
+  <!-- REGISTRATION -->
+  <section class="ophth-section" id="registration">
+
+  <h2>Image Registration</h2>
+
+  <p>
+    Image registration establishes spatial correspondence
+    between images acquired at different times or under
+    different imaging conditions.
+  </p>
+
+  <p>
+    My research has involved several years of collaborative
+    work on retinal image alignment, as well as ongoing
+    research into registration of cervical image sequences.
+  </p>
+
+  <h3>Longitudinal Retinal Image Registration</h3>
+
+  <p>
+    One outcome of our collaborative research is
+    <strong>EyeLiner</strong>, a deep-learning registration
+    framework led and primarily developed by my colleague
+    Advaith Veturi. I contributed to the broader registration
+    research effort and to the published study.
+  </p>
+
+  <div class="ophth-figure-grid">
+
+    <figure class="ophth-research-figure">
+      <img
+        src="{{ '/assets/images/ophthalmology/reg_pipeline.png' | relative_url }}"
+        alt="EyeLiner registration pipeline"
+        loading="lazy"
+      >
+      <figcaption>
+        <strong>EyeLiner registration pipeline.</strong>
+        Segmentation of retinal vessels and optic disc,
+        anatomical keypoint matching using SuperPoint and
+        LightGlue, and thin-plate spline registration.
+        From Figure 2, Veturi et al. (2025).
+      </figcaption>
+    </figure>
+
+    <figure class="ophth-research-figure">
+      <img
+        src="{{ '/assets/images/ophthalmology/registration.png' | relative_url }}"
+        alt="SIGF longitudinal retinal image registration results"
+        loading="lazy"
+      >
+      <figcaption>
+        <strong>Longitudinal retinal image alignment.</strong>
+        Three examples from the SIGF dataset showing
+        fixed images, moving images, registered results,
+        and checkerboard comparisons before and after
+        alignment.
+        From Figure 3B, Veturi et al. (2025).
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <p>
+    <strong>Related publication:</strong>
+    Veturi YA, et al.
+    <em>EyeLiner: A Deep Learning Pipeline for Longitudinal
+    Image Registration Using Fundus Landmarks.</em>
+    Ophthalmology Science. 2025;5(2):100664.
+    <a href="https://doi.org/10.1016/j.xops.2024.100664">
+      Read paper &rarr;
+    </a>
+  </p>
+
+  <h3>Cervical Image Registration</h3>
+
+  <p>
+    My ongoing work also investigates spatial alignment
+    of cervical images, particularly within time-series
+    acquired during colposcopy. Registration helps maintain
+    correspondence between anatomical regions over time,
+    supporting temporal analysis and more consistent
+    downstream model evaluation.
+  </p>
+
+</section>
+
+  <!-- UNCERTAINTY QUANTIFICATION -->
+  <section class="ophth-section" id="uncertainty">
+
+    <h2>Uncertainty Quantification</h2>
+
+    <p>
+      Predictive uncertainty is an important consideration
+      in clinical machine learning. Our research investigates
+      uncertainty estimation and its use in training,
+      evaluation, and interpretation of segmentation models.
+    </p>
+
+    <div class="ophth-figure-grid">
+
+      <div class="ophth-placeholder">
+        <span>Figure 1</span>
+        <strong>Model prediction</strong>
+        <small>Image to be added</small>
+      </div>
+
+      <div class="ophth-placeholder">
+        <span>Figure 2</span>
+        <strong>Uncertainty map</strong>
+        <small>Image to be added</small>
+      </div>
+
+    </div>
+
+    <p class="ophth-caption">
+      Examples of uncertainty-aware ophthalmic segmentation.
+      Figures and detailed results coming soon.
+    </p>
+
+    <p>
+      <a href="/research/ophthalmology/uat/">
+        Explore: Uncertainty-Aware Training →
+      </a>
+    </p>
+
+  </section>
+
+</div>

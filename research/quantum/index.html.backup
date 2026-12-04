@@ -1,0 +1,53 @@
+---
+layout: default
+title: Quantum Computing | Christopher Clark
+---
+
+<section class="research-category">
+
+  <p><a href="/research/">← Research</a></p>
+
+  <h1>Quantum Computing</h1>
+
+  <p class="lead">
+    Research exploring quantum algorithms, feature
+    representations, and quantum-inspired machine learning.
+  </p>
+
+  <h2>Projects</h2>
+
+  <div class="card-grid">
+
+    <a class="research-card" href="/research/quantum/qvr/">
+      <p class="eyebrow">QUANTUM MACHINE LEARNING</p>
+      <h3>Quantum Variational Rewinding</h3>
+      <p>
+        Quantum-inspired representations and spectral
+        analysis of temporal data.
+      </p>
+      <span>Explore project →</span>
+    </a>
+
+    <a class="research-card" href="/research/quantum/aqfm/">
+      <p class="eyebrow">QUANTUM FEATURE MAPS</p>
+      <h3>Annealed Quantum Feature Maps</h3>
+      <p>
+        Quantum Hamiltonian dynamics and measurement-based
+        feature extraction for machine learning.
+      </p>
+      <span>Explore project →</span>
+    </a>
+
+    <a class="research-card" href="/research/quantum/learned-oracles/">
+      <p class="eyebrow">QUANTUM ALGORITHMS</p>
+      <h3>Learned Oracles for Subset Selection Speedup</h3>
+      <p>
+        Learned oracle constructions for quantum
+        search and combinatorial optimization.
+      </p>
+      <span>Explore project →</span>
+    </a>
+
+  </div>
+
+</section>
