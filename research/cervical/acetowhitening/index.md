@@ -1,146 +1,242 @@
 ---
 layout: project
-title: Automated Detection of Acetowhite Lesions
-subtitle: Learning the temporal behavior of cervical tissue to identify regions of expert agreement.
-category: Cervical & Gynecologic AI
-status: Published Research
+title: "Automating Detection of Acetowhite Lesions"
+subtitle: "Learning from the temporal behavior of cervical regions"
+category: "Cervical & Gynecologic AI"
+status: "Published research"
 parent: /research/cervical/
 ---
 
 ## Overview
 
 During colposcopy, dilute acetic acid is applied to the cervix,
-causing abnormal tissue to undergo transient visual changes
-known as **acetowhitening**.
+producing a transient visual response known as **acetowhitening**.
+These changes can help clinicians identify regions that may warrant
+further examination or biopsy.
 
-Although acetowhitening is an important cue for identifying
-potential lesions, its interpretation varies substantially
-between clinicians.
+However, acetowhitening is not a static phenomenon. Cervical
+regions can brighten and fade over time, and different clinicians
+may disagree about which regions represent lesions.
 
-This project investigates whether machine learning can
-analyze the temporal behavior of cervical regions and
-automatically identify areas that expert colposcopists
-would annotate as acetowhite lesions.
+This project investigates whether the **temporal behavior of
+cervical regions** can be used to automatically generate spatial
+annotations resembling those produced by expert colposcopists.
 
-## Motivation
+The study used 17-frame image sequences from 238 examinations,
+with lesion annotations supplied by five expert reviewers.
 
-Traditional colposcopic assessment depends heavily on
-clinician experience and visual interpretation.
+---
 
-By learning from temporal changes rather than relying
-only on a single image, we aim to develop objective
-tools that could support lesion identification and
-biopsy site selection.
+## 1. Why Temporal Information Matters
 
-## Methodology
+Rather than analyzing only a single cervical image, we examine
+how local image intensity evolves following acetic acid
+application.
 
-### Data
+A cervical region can be represented by a time-dependent
+intensity signal:
 
-We analyzed time-series images from **238 colposcopy
-examinations**, each containing 17 sequential cervical
-images captured before and after application of acetic acid.
+$$
+x_r(t), \qquad t = 1,\ldots,17,
+$$
 
-Five expert colposcopists provided annotations indicating
-areas exhibiting acetowhitening.
+where \(r\) identifies a spatial region.
 
-### Image preprocessing
+The central idea is that different temporal responses may
+carry information about whether expert reviewers identify
+a region as exhibiting acetowhitening.
 
-The pipeline included:
+<details class="cervical-clinical-details">
+  <summary>View example clinical image sequence</summary>
 
-1. Spatial registration across the image sequence.
-2. Cervix localization using an object detection model.
-3. Image cropping and segmentation into 5×5 superpixels.
-4. Extraction of temporal intensity trajectories.
-5. Normalization, smoothing, and artifact filtering.
+  <p class="clinical-image-note">
+    The following figure contains clinical colposcopy photographs.
+  </p>
 
-Each superpixel produced a temporal sequence of 17
-intensity values.
+  <figure class="cervical-research-figure">
+    <img
+      src="{{ '/assets/images/cervical/acetowhite_progression.png' | relative_url }}"
+      alt="Cervical images before and after acetic acid application, with expert annotation agreement map"
+      loading="lazy"
+    >
+    <figcaption>
+      <strong>Temporal acetowhitening response.</strong>
+      Representative cervical images before and after acetic
+      acid application, alongside an expert annotation
+      agreement map. The sequence illustrates the transient
+      visual changes used in the analysis.
+      Original Figure 1, Clark et al. (2026).
+    </figcaption>
+  </figure>
+</details>
 
-### Temporal feature extraction
+---
 
-We extracted statistical features describing the
-acetowhitening response, including:
+## 2. Extracting Temporal Signals
 
-- Area under the temporal curve
-- Mean intensity change
-- Maximum intensity change
-- Time to peak response
-- Standard deviation
+To study local temporal behavior, images within each
+colposcopy sequence are spatially registered and cropped
+to the relevant cervical region.
 
-K-means clustering was used to identify characteristic
-temporal response patterns, with distances to cluster
-centers serving as additional predictive features.
+Each image is then divided into 5-by-5-pixel regions,
+which are tracked across the sequence.
 
-### Classification
+The median green-channel intensity of each region
+provides a local time series.
 
-An **XGBoost classifier** was trained to predict four
-levels of expert agreement:
+<figure class="cervical-research-figure">
+  <img
+    src="{{ '/assets/images/cervical/acetowhite_pipeline.png' | relative_url }}"
+    alt="Pipeline for extracting regional time series from registered cervical images"
+    loading="lazy"
+  >
+  <figcaption>
+    <strong>Extracting regional temporal information.</strong>
+    Registered cervical images are cropped and divided
+    into small spatial regions. Median intensity values
+    from corresponding regions are assembled into
+    temporal signals.
+    Original Figure 2, Clark et al. (2026).
+  </figcaption>
+</figure>
 
-- No agreement
-- Low agreement
-- Medium agreement
-- High agreement
+After extraction, each time series is normalized relative
+to its initial intensity. Temporal smoothing and quality
+checks reduce noise and exclude implausibly abrupt changes.
 
-Predicted agreement maps were reconstructed from
-superpixel classifications.
+Statistical descriptors and time-series clustering then
+provide features for downstream classification.
 
-## Key Results
+---
 
-The best-performing feature combinations achieved an
-**overall ROC-AUC of 0.825** across the four
-agreement categories.
+## 3. Temporal Clustering and Expert Agreement
 
-Cluster-distance features contributed important
-predictive information beyond summary statistics alone.
+The extracted time series can exhibit different patterns
+of intensity change.
 
-Model-generated maps reproduced regions of expert
-agreement, particularly where multiple clinicians
-identified the same acetowhite lesions.
+We use time-series clustering to group regions with
+similar temporal behavior. In the published analysis,
+ten clusters were ordered by the overall intensity change
+in their representative trajectories.
 
-### Exploratory histological comparison
+<figure class="cervical-research-figure">
+  <img
+    src="{{ '/assets/images/cervical/acetowhite_clustering.png' | relative_url }}"
+    alt="Four histograms showing temporal cluster assignments for no, low, medium, and high expert agreement"
+    loading="lazy"
+  >
+  <figcaption>
+    <strong>Temporal acetowhitening patterns and expert agreement.</strong>
+    Distribution of cluster assignments across four
+    levels of expert agreement. Regions with no reviewer
+    agreement tend to be associated with clusters exhibiting
+    smaller overall temporal intensity changes, whereas
+    medium- and high-agreement regions more frequently
+    occupy clusters representing larger changes.
+    Original Figure 3, Clark et al. (2026).
+  </figcaption>
+</figure>
 
-Predictions were also compared with localized biopsy
-histology from 24 patients, comprising 44 biopsy areas.
+The shift in these distributions illustrates a relationship
+between temporal acetowhitening dynamics and the regions
+identified by expert colposcopists.
 
-Of 16 areas with CIN2+ histology, 10 were assigned
-medium or high predicted agreement.
+Importantly, these clusters describe the behavior of the
+image time series; they are not themselves histological
+diagnoses.
 
-This preliminary comparison supports further study,
-but does not establish clinical diagnostic performance.
+---
 
-## Limitations and Future Work
+## 4. Generating Synthetic Annotations
 
-The model learns patterns in expert annotations rather
-than directly predicting histologically confirmed disease.
+Temporal clustering information and statistical features
+are used to train an XGBoost model to predict local levels
+of expert annotation agreement.
 
-Additional validation on larger datasets with localized
-histology is required.
+Predictions from individual regions are assembled into
+spatial maps, providing a model-generated approximation
+of the regions that expert reviewers might annotate.
 
-Other directions include improving registration,
-reducing clustering costs, and integrating these maps
-into downstream cervical screening models.
+The agreement categories are:
 
-## Figures and Visualizations
+- **No agreement:** No reviewers marked the region
+- **Low agreement:** One or two reviewers
+- **Medium agreement:** Three or four reviewers
+- **High agreement:** All five reviewers
 
-*To be added: cervical image sequences, temporal
-feature extraction pipeline, synthetic lesion maps,
-and comparisons with localized histology.*
+<figure class="cervical-research-figure cervical-narrow-figure">
+  <img
+    src="{{ '/assets/images/cervical/acetowhitening_inference.png' | relative_url }}"
+    alt="Expert annotation agreement maps compared with machine-learning-generated synthetic agreement maps"
+    loading="lazy"
+  >
+  <figcaption>
+    <strong>Expert annotations versus synthetic predictions.</strong>
+    Expert agreement maps (left) are compared with
+    model-generated agreement maps (right). The model
+    frequently identifies regions associated with
+    stronger expert agreement, although predicted
+    boundaries and agreement levels do not always
+    reproduce the annotations exactly.
+    Original Figure 4, Clark et al. (2026).
+  </figcaption>
+</figure>
+
+These predictions approximate patterns of expert
+annotation agreement rather than directly establishing
+the presence of histologically confirmed precancer.
+
+---
+
+## 5. Preliminary Histological Comparison
+
+To explore potential clinical relevance, predictions
+were compared with localized punch-biopsy results
+from 24 examinations, covering 44 biopsied regions.
+
+This comparison provides an initial assessment of whether
+model-generated agreement maps correspond to regions
+with clinically significant histological findings.
+
+<details class="cervical-clinical-details">
+  <summary>View biopsy comparison and clinical images</summary>
+
+  <p class="clinical-image-note">
+    This figure contains clinical cervical photographs
+    and annotated biopsy locations.
+  </p>
+
+  <figure class="cervical-research-figure">
+    <img
+      src="{{ '/assets/images/cervical/histology_comparison.png' | relative_url }}"
+      alt="Cervical biopsy locations and histological findings compared with predicted annotation maps"
+      loading="lazy"
+    >
+    <figcaption>
+      <strong>Comparing model predictions with localized biopsy findings.</strong>
+      Representative cases show biopsy locations and
+      their histological results alongside model-generated
+      agreement maps. The examples illustrate both
+      correspondence with higher-grade findings and
+      the limitations of preliminary localized validation.
+      Original Figure 5, Clark et al. (2026).
+    </figcaption>
+  </figure>
+</details>
+
+The model was trained using expert reviewer annotations,
+not biopsy-confirmed diagnoses. Larger and more diverse
+histological validation datasets are therefore necessary
+before drawing conclusions about clinical diagnostic performance.
+
+---
 
 ## Publication
 
 Clark C, Aquilina A, Perkins RB, Papagiannakis E,
 Kalpathy-Cramer J. Automating the detection of acetowhite
 lesions by classifying the temporal behavior of cervical
-regions. J Low Genit Tract Dis.
-2026 Jan 1;30(1):31-38.
-doi:10.1097/LGT.0000000000000927.
+regions. *Journal of Lower Genital Tract Disease*.
+2026;30(1):31–38.
 
-[View published article](https://doi.org/10.1097/LGT.0000000000000927)
-
-## Presentations and Posters
-
-*To be added.*
-
-## Code and Resources
-
-*To be added.*
+**DOI:** [10.1097/LGT.0000000000000927](https://doi.org/10.1097/LGT.0000000000000927)

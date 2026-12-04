@@ -688,3 +688,63 @@ a {
     padding: 22px 0;
   }
 }
+
+
+/* Cervical acetowhitening project figures */
+
+.cervical-research-figure {
+  margin: 28px 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.cervical-research-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.cervical-research-figure figcaption {
+  margin-top: 12px;
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: #657080;
+}
+
+.cervical-narrow-figure {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cervical-clinical-details {
+  margin: 24px 0;
+  padding: 18px 22px;
+  border: 1px solid #dce2e8;
+  border-radius: 12px;
+  background: #f7f9fc;
+}
+
+.cervical-clinical-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cervical-clinical-details[open] summary {
+  margin-bottom: 18px;
+}
+
+.clinical-image-note {
+  color: #657080;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 650px) {
+  .cervical-clinical-details {
+    padding: 14px;
+  }
+}
