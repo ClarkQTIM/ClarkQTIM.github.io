@@ -46,9 +46,6 @@ D=2|s\rangle\langle s|-I,
 \qquad G=DO_m.
 $$
 
-![Geometric illustration of one Grover iteration, showing the oracle reflection and the subsequent diffusion reflection.]({{ '/assets/images/quantum/grover-iteration.png' | relative_url }})
-
-*One Grover iteration in the two-dimensional subspace of marked and unmarked states. The oracle flips the marked amplitude, then diffusion reflects the result about the starting state, rotating the vector toward the marked subspace.*
 
 If \(M\) of the \(N\) candidates are marked, define \(\sin\alpha=\sqrt{M/N}\). Writing \(|g\rangle\) and \(|b\rangle\) for the normalized superpositions of marked and unmarked candidates, respectively,
 
