@@ -28,7 +28,7 @@ We can instead learn a relatively inexpensive approximation $\widehat F(z)\appro
 Grover's algorithm searches an unstructured set of $N$ candidates using an oracle that recognizes a valid answer. Starting from an equal superposition
 
 $$
-|s\rangle = \frac{1}{\sqrt N}\sum_{z=0}^{N-1}|z\rangle,
+\lvert s\rangle = \frac{1}{\sqrt N}\sum_{z=0}^{N-1}\lvert z\rangle,
 $$
 
 one Grover iteration consists of **two reflections**:
@@ -36,28 +36,28 @@ one Grover iteration consists of **two reflections**:
 **1. Oracle marking.** A phase oracle flips the sign of states satisfying a criterion $m(z)\in\{0,1\}$:
 
 $$
-O_m|z\rangle=(-1)^{m(z)}|z\rangle.
+O_m\lvert z\rangle=(-1)^{m(z)}\lvert z\rangle.
 $$
 
 **2. Diffusion.** A reflection about the initial superposition converts these relative phase differences into amplitude amplification:
 
 $$
-D=2|s\rangle\langle s|-I,
+D=2\lvert s\rangle\langle s\rvert-I,
 \qquad G=DO_m.
 $$
 
 
-If $M$ of the $N$ candidates are marked, define $\sin\alpha=\sqrt{M/N}$. Writing $|g\rangle$ and $|b\rangle$ for the normalized superpositions of marked and unmarked candidates, respectively,
+If $M$ of the $N$ candidates are marked, define $\sin\alpha=\sqrt{M/N}$. Writing $\lvert g\rangle$ and $\lvert b\rangle$ for the normalized superpositions of marked and unmarked candidates, respectively,
 
 $$
-|s\rangle=\sin\alpha\,|g\rangle+\cos\alpha\,|b\rangle,
+\lvert s\rangle=\sin\alpha\,\lvert g\rangle+\cos\alpha\,\lvert b\rangle,
 $$
 
 and after $k$ Grover iterations,
 
 $$
-G^k|s\rangle=\sin((2k+1)\alpha)|g\rangle
-+\cos((2k+1)\alpha)|b\rangle.
+G^k\lvert s\rangle=\sin((2k+1)\alpha)\lvert g\rangle
++\cos((2k+1)\alpha)\lvert b\rangle.
 $$
 
 Thus the probability of obtaining a marked result is $\sin^2((2k+1)\alpha)$. With an appropriate number of iterations, search requires $O(\sqrt{N/M})$ oracle queries, rather than $O(N/M)$ queries for naive random search. Too many iterations can rotate the state *past* the target, so the iteration count matters.
