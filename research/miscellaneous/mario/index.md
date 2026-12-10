@@ -4,7 +4,7 @@ title: "Deep Reinforcement Learning with Super Mario Bros."
 subtitle: "Policy gradients, actor-critic learning, and deep Q-networks"
 category: "Miscellaneous Research"
 status: "Completed research project"
-parent: /research/misc/
+parent: /research/miscellaneous/
 ---
 
 ## Overview
