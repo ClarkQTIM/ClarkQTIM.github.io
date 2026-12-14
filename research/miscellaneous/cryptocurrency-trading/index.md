@@ -1,0 +1,479 @@
+---
+layout: project
+title: "A Survey of Deep Learning Architectures for Algorithmic Cryptocurrency Trading"
+subtitle: "Statistical forecasting, neural networks, and deep reinforcement learning for Bitcoin trading"
+category: "Miscellaneous Research · Master's Capstone"
+status: "MS Statistics · May 2022"
+parent: /research/miscellaneous/
+paper_url: "https://github.com/ClarkQTIM/A-Survey-of-Deep-Learning-Architectures-for-Algorithmic-Cryptocurrency-Trading/blob/main/Project%20Manuscript.pdf"
+code_url: "https://github.com/ClarkQTIM/A-Survey-of-Deep-Learning-Architectures-for-Algorithmic-Cryptocurrency-Trading"
+---
+
+## Overview
+
+This project was completed as my master's capstone for the
+**MS in Statistics at the University of Colorado Denver**
+in May 2022, under the supervision of Dr. Erin Austin,
+with Dr. Troy Butler and Dr. Yaning Liu as co-advisors.
+
+The objective was to investigate how different statistical
+forecasting methods, neural-network architectures, and
+reinforcement-learning algorithms could be used to develop
+automated cryptocurrency trading strategies.
+
+Rather than restricting the investigation to one model
+family, I compared **eight modeling approaches** spanning
+classical time-series analysis, supervised machine learning,
+and deep reinforcement learning.
+
+The central question was whether models trained to recognize
+or predict market behavior could be translated into
+effective trading agents, and how those agents compared
+with simpler investment strategies.
+
+The project combines mathematical derivations, feature
+engineering, neural-network training, trading simulations,
+and comparative evaluation.
+
+---
+
+## 1. Data and Feature Engineering
+
+### Hourly Bitcoin Market Data
+
+The experiments used hourly Bitcoin trading data from
+the Bitstamp exchange, obtained through CryptoDataDownload.
+
+The dataset spans **July 2018 through December 2021**,
+with the final approximately six months of 2021 reserved
+for the principal testing period.
+
+Each observation contained five standard market variables:
+
+- Open price
+- High price
+- Low price
+- Closing price
+- Trading volume
+
+### Technical Indicators
+
+I constructed a feature matrix containing **101 variables**
+based on price, volume, and technical analysis indicators
+calculated over multiple time windows.
+
+These included Bollinger Bands, moving averages, RSI,
+MACD, Aroon indicators, normalized average true range,
+stochastic oscillators, and Hilbert-transform-based
+cycle indicators.
+
+The resulting matrix can be represented as
+
+$$
+X_{\mathrm{TA}}\in\mathbb{R}^{n\times101},
+$$
+
+where each row represents an hour of market observations.
+
+### Principal Component Analysis
+
+Because the feature matrix contained correlated indicators,
+I applied Principal Component Analysis (PCA) to reduce
+the representation to **20 principal components**.
+
+Using the singular value decomposition,
+
+$$
+X_{\mathrm{TA}}=U\Sigma V^\top,
+$$
+
+the transformed feature matrix is
+
+$$
+X_{\mathrm{PCA}}=X_{\mathrm{TA}}V_{20}.
+$$
+
+The leading 20 components captured nearly all the
+observed variance in the original feature matrix.
+
+The PCA representation was fitted on training data and
+then applied to the validation and testing observations.
+
+### Prediction Targets
+
+For supervised classification, each hour was labeled
+according to the direction of the following hour's
+Bitcoin price movement:
+
+$$
+y_t =
+\begin{cases}
+1, & P_{t+1}>P_t,\\
+0, & P_{t+1}\leq P_t.
+\end{cases}
+$$
+
+These labels were translated into Buy/Sell decisions.
+
+The project also investigated forecasts of the next-hour
+percentage price change:
+
+$$
+r_{t+1}=
+\frac{P_{t+1}-P_t}{P_t}.
+$$
+
+These predictive outputs formed the basis for
+the supervised-learning trading agents.
+
+---
+
+## 2. Comparing Three Families of Algorithms
+
+Eight modeling approaches were organized into three
+families, each representing a different perspective
+on market prediction or trading decisions.
+
+### A. Classical Statistical Forecasting and Boosting
+
+**Exponential Smoothing (ETS)** modeled the level, trend,
+and seasonal structure of Bitcoin price observations.
+
+The basic exponential smoothing update is
+
+$$
+\ell_t=\alpha y_t+(1-\alpha)\ell_{t-1}.
+$$
+
+**SARIMAX** incorporated autoregressive, moving-average,
+differencing, seasonal, and exogenous components.
+The technical indicators supplied explanatory information
+alongside historical price movements.
+
+**XGBoost** used ensembles of gradient-boosted
+decision trees to learn nonlinear relationships
+between engineered market features and trading labels.
+
+The ensemble predictor takes the form
+
+$$
+\widehat y_i =
+\sum_{k=1}^{K} f_k(x_i),
+$$
+
+where each function represents a learned regression
+or classification tree.
+
+These methods established classical statistical
+and machine-learning comparisons for the neural
+architectures.
+
+### B. Supervised Neural Networks
+
+Three neural-network families were investigated.
+
+**Multi-Layer Perceptron (MLP)**
+
+A feedforward neural network mapped the PCA features
+to a binary trading prediction through a sequence
+of learned nonlinear transformations:
+
+$$
+h^{(\ell)} =
+\sigma\left(
+W^{(\ell)}h^{(\ell-1)}+b^{(\ell)}
+\right).
+$$
+
+**Convolutional Neural Network (CNN)**
+
+The CNN approach represented consecutive market
+observations as two-dimensional arrays.
+
+For example, 12 consecutive hours with 20 principal
+components produced an input of shape
+
+$$
+X_t\in\mathbb{R}^{12\times20\times1}.
+$$
+
+Convolutional filters extracted patterns across
+the time-feature representation before classification.
+
+The experiments compared windows of **12, 18, and
+24 hours**.
+
+**Long Short-Term Memory (LSTM)**
+
+The LSTM models explicitly processed sequential
+observations, maintaining learned hidden and cell
+states across a window of market data.
+
+A compact expression for the recurrent computation is
+
+$$
+(h_t,c_t)=
+\operatorname{LSTM}(x_t,h_{t-1},c_{t-1}).
+$$
+
+As with the CNNs, the project compared input
+sequences of 12, 18, and 24 hours.
+
+Together, these experiments investigated whether
+architectures capable of incorporating temporal
+structure could improve upon models operating
+on individual observations.
+
+### C. Deep Reinforcement Learning
+
+Rather than predicting the next price movement
+and subsequently assigning a trading action,
+reinforcement-learning agents learned policies
+through interaction with a simulated market.
+
+The problem can be described as a Markov
+decision process with state, action, reward,
+and transition dynamics.
+
+The agent seeks to maximize expected
+discounted cumulative reward:
+
+$$
+J(\pi)=
+\mathbb{E}_{\pi}
+\left[
+\sum_{t=0}^{T}\gamma^t r_{t+1}
+\right].
+$$
+
+The project investigated two deep
+reinforcement-learning architectures.
+
+**Dueling Double Deep Q-Network with
+Prioritized Experience Replay**
+
+This model estimated action values using
+a convolutional neural network.
+
+Its implementation combined three techniques:
+
+- Dueling networks, which separate state-value
+  and action-advantage estimation.
+- Double DQN, which separates next-action
+  selection from value evaluation.
+- Prioritized experience replay, which emphasizes
+  informative stored transitions during training.
+
+The trading policy selected discrete actions
+using the learned action-value function:
+
+$$
+a_t =
+\operatorname*{arg\,max}_{a}
+Q_\theta(s_t,a).
+$$
+
+**Twin Delayed Deep Deterministic Policy Gradient (TD3)**
+
+TD3 adopted an actor-critic architecture for
+continuous actions.
+
+Rather than selecting only between entering
+and leaving the market, the actor could
+choose a proportional portfolio allocation:
+
+$$
+a_t=\mu_\theta(s_t).
+$$
+
+Two critic networks estimated action values,
+while delayed policy updates and target-policy
+smoothing supported learning.
+
+This distinction between discrete trading
+decisions and continuous portfolio allocation
+became central to the interpretation of the
+experiments.
+
+---
+
+## 3. Trading Simulation and Evaluation
+
+After training, the models were evaluated
+as trading agents on a held-out period
+spanning approximately **July through
+December 2021**.
+
+For comparison, I also implemented several
+simpler strategies:
+
+- Buy-and-Hold
+- Random-action trading
+- Relative Strength Index (RSI) agents
+- Moving Average Convergence Divergence
+  (MACD) agents
+- Aroon Oscillator agents
+
+The evaluation investigated the resulting
+portfolio trajectories and ending values,
+as well as differences among independent
+training runs.
+
+This approach considered not only predictive
+classification performance, but the
+consequences of transforming model outputs
+into sequences of investment decisions.
+
+### Discrete Versus Continuous Decisions
+
+The supervised models and DQN-based agents
+generated discrete trading decisions.
+
+In contrast, the TD3 agent could change
+its exposure incrementally.
+
+This allowed the comparison of two
+decision-making paradigms:
+
+**Discrete action selection:**
+
+$$
+a_t\in\{\mathrm{Buy},\mathrm{Sell}\}.
+$$
+
+**Continuous allocation:**
+
+$$
+a_t\in[0,1],
+$$
+
+representing a fraction of the available
+portfolio allocated to Bitcoin.
+
+---
+
+## 4. Principal Results
+
+### The Main Bitcoin Test Period
+
+Among the methods evaluated, the
+**CNN-based Dueling Double DQN with
+Prioritized Experience Replay** achieved
+the highest average final portfolio value
+during the principal 2021 Bitcoin
+testing period.
+
+However, independent training runs
+sometimes produced noticeably different
+portfolio trajectories.
+
+The **CNN-based TD3** agent exhibited
+more consistent behavior across runs
+and was able to remain comparatively
+close to the Buy-and-Hold trajectory
+through significant market movements.
+
+In the manuscript, I identified the TD3
+architecture as a particularly promising
+direction because of this behavior and
+its ability to make incremental
+portfolio-allocation decisions.
+
+### The Role of Temporal Information
+
+The CNN and LSTM experiments also highlighted
+differences among the investigated input
+window lengths.
+
+The 12- and 18-hour representations
+often produced more favorable results
+than the 24-hour alternatives.
+
+This motivated discussion of the interaction
+between historical context, model complexity,
+and the ability to learn useful
+temporal relationships.
+
+### Additional Markets and Time Periods
+
+The trained CNN-based DQN and TD3
+agents were also evaluated on:
+
+- Ethereum
+- Litecoin
+- Bitcoin, Ethereum, and Litecoin data
+  from early 2022
+
+These experiments explored how the
+agents behaved outside their main
+Bitcoin evaluation period and when
+applied to other cryptocurrency markets.
+
+The results varied by asset and period,
+providing additional insight into
+the behavior of the different agents.
+
+---
+
+## 5. Research Perspective
+
+The main contribution of this project
+was a broad computational investigation
+of how different statistical and
+machine-learning paradigms could be
+applied to a common financial
+decision-making problem.
+
+Three themes were particularly important.
+
+**Representation learning.**
+Market data could be transformed from
+raw price and volume observations into
+engineered technical indicators and
+lower-dimensional statistical features.
+
+**Temporal modeling.**
+Different architectures processed
+historical observations in distinct ways,
+from fixed-size feature vectors to
+convolutional windows and recurrent
+sequences.
+
+**Prediction versus decision-making.**
+Forecasting the direction of the market
+is not the same task as learning how
+to manage a portfolio through time.
+
+This final distinction connected
+supervised learning with the broader
+reinforcement-learning framework of
+states, actions, policies, and rewards.
+
+The project provided an early opportunity
+to investigate many of the mathematical
+and computational ideas that would
+continue to shape my later work.
+
+---
+
+## Full Manuscript and Code
+
+The complete master's project contains
+detailed mathematical primers,
+implementation discussions, model
+experiments, and additional
+portfolio-performance results.
+
+**Author:** Christopher Clark
+
+**Degree:** MS Statistics, University
+of Colorado Denver, May 2022
+
+**Advisor:** Dr. Erin Austin
+
+**Co-advisors:** Dr. Troy Butler
+and Dr. Yaning Liu
+
+[Read the full master's manuscript](https://github.com/ClarkQTIM/A-Survey-of-Deep-Learning-Architectures-for-Algorithmic-Cryptocurrency-Trading/blob/main/Project%20Manuscript.pdf)
+
+[Explore the source code and notebooks](https://github.com/ClarkQTIM/A-Survey-of-Deep-Learning-Architectures-for-Algorithmic-Cryptocurrency-Trading)
