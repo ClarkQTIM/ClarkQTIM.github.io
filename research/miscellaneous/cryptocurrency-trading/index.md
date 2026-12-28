@@ -507,6 +507,107 @@ in the project.
 Section 6.A.ii (model training), and Section 7.E
 (investment results) in the master's manuscript](https://github.com/ClarkQTIM/A-Survey-of-Deep-Learning-Architectures-for-Algorithmic-Cryptocurrency-Trading/blob/main/Project%20Manuscript.pdf).
 
+
+<!-- BTC CNN 12-hour results -->
+
+### Supervised Deep Learning: 12-Hour CNN
+
+The supervised neural-network experiments investigated
+whether models could identify useful trading signals from
+the engineered Bitcoin market features.
+
+Among the architectures explored were Multi-Layer
+Perceptrons (MLPs), Convolutional Neural Networks
+(CNNs), and Long Short-Term Memory networks (LSTMs).
+
+The **12-hour CNN** provides a representative example
+of the temporal pattern-recognition approach.
+
+#### Turning Market History into CNN Inputs
+
+Rather than using a single market observation,
+the CNN received a matrix constructed from
+**12 consecutive hours** of the 20 principal components.
+
+Writing the component values as z, the input
+representation is
+
+$$
+X_t =
+\begin{bmatrix}
+z_{t-11,1} & \cdots & z_{t-11,20} \\
+\vdots & \ddots & \vdots \\
+z_{t,1} & \cdots & z_{t,20}
+\end{bmatrix}
+\in \mathbb{R}^{12\times20}.
+$$
+
+After adding a channel dimension, this becomes
+an image-like tensor of shape **12 × 20 × 1**.
+
+Convolutional filters extract patterns across
+the time-feature representation. The resulting
+learned features are then used to classify
+the direction of the next market movement
+and generate trading signals.
+
+The project compared input windows of
+**12, 18, and 24 hours**.
+
+#### Bitcoin Trading Performance
+
+The following figure shows four independently
+trained CNN agents using the 12-hour representation,
+evaluated against the Buy-and-Hold benchmark.
+
+<figure class="ophth-fullwidth-figure">
+  <img
+    src="{{ '/assets/images/misc/crypto/cnn_12_hour.png' | relative_url }}"
+    alt="Four 12-hour CNN trading-agent portfolio trajectories compared with Bitcoin Buy-and-Hold during the 2021 testing period"
+    loading="lazy"
+  >
+  <figcaption>
+    <strong>Bitcoin trading performance of the 12-hour CNN.</strong>
+    Portfolio trajectories for four CNN agents trained
+    using the 12-hour market representation, compared
+    with Buy-and-Hold (black line).
+    All trajectories begin with an initial $1,000 investment.
+    The evaluation covers approximately July–December 2021,
+    with a slightly adjusted start and end to accommodate
+    the CNN input windows.
+    Original figure from the 2022 master's manuscript,
+    Section 7.H.
+  </figcaption>
+</figure>
+
+Three of the four CNN agents finished above
+Buy-and-Hold in this experiment. The results
+illustrate the potential of convolutional feature
+extraction on structured market-history inputs,
+while also showing variation among independently
+trained agents.
+
+#### From Convolutional Features to Trading Policies
+
+The CNN experiments provided a natural connection
+to the reinforcement-learning approaches explored
+later in the project.
+
+The subsequent **CNN-based Dueling Double DQN**
+and **CNN-based TD3** agents incorporated
+convolutional representations into architectures
+that learned trading decisions through interaction
+with a simulated market.
+
+This shifts the emphasis from predicting market
+direction to learning how actions affect
+portfolio performance through time.
+
+**Read more:** See
+[Section 6.B.ii (CNN architecture and training)
+and Section 7.H (CNN investing results) in the
+2022 master's manuscript](https://github.com/ClarkQTIM/A-Survey-of-Deep-Learning-Architectures-for-Algorithmic-Cryptocurrency-Trading/blob/main/Project%20Manuscript.pdf).
+
 ### Discrete Versus Continuous Decisions
 
 The supervised models and DQN-based agents
