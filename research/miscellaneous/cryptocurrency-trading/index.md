@@ -801,6 +801,122 @@ market conditions.
 For the full discussion, see
 [Section 8 of the master's manuscript](https://github.com/ClarkQTIM/A-Survey-of-Deep-Learning-Architectures-for-Algorithmic-Cryptocurrency-Trading/blob/main/Project%20Manuscript.pdf).
 
+
+<!-- BTC cross-asset transferability results -->
+
+### Cross-Asset Transferability: Ethereum and Litecoin
+
+The final experiments examined whether a policy trained on
+**Bitcoin** could exhibit useful behavior on other
+cryptocurrency markets **without retraining**.
+
+Conceptually, the same learned policy was transferred from
+the Bitcoin environment to Ethereum and Litecoin:
+
+$$
+\pi_\theta^{\mathrm{BTC}}
+\longrightarrow
+\left\{
+\mathcal{E}_{\mathrm{ETH}},\;
+\mathcal{E}_{\mathrm{LTC}}
+\right\}.
+$$
+
+Here, \(\pi_\theta^{\mathrm{BTC}}\) denotes the policy
+learned from Bitcoin data, while
+\(\mathcal{E}_{\mathrm{ETH}}\) and
+\(\mathcal{E}_{\mathrm{LTC}}\) denote the Ethereum
+and Litecoin trading environments.
+
+These experiments were intended to evaluate
+**model transferability**:
+does the trading behavior learned on Bitcoin remain
+meaningful when deployed on other, related
+cryptocurrency markets?
+
+#### Ethereum
+
+The first transfer experiment evaluates the
+Bitcoin-trained CNN-based TD3 agents on Ethereum.
+
+<figure class="ophth-fullwidth-figure">
+  <img
+    src="{{ '/assets/images/misc/crypto/eth_td3_transfer.png' | relative_url }}"
+    alt="Bitcoin-trained CNN-based TD3 agents evaluated on Ethereum, compared with Ethereum Buy-and-Hold"
+    loading="lazy"
+  >
+  <figcaption>
+    <strong>Cross-asset transfer to Ethereum.</strong>
+    Portfolio trajectories for four Bitcoin-trained
+    CNN-based TD3 agents evaluated on Ethereum,
+    compared with the Ethereum Buy-and-Hold benchmark
+    (black line). Each portfolio begins with a
+    $1,000 investment.
+    Original figure from the 2022 master's manuscript,
+    cross-asset TD3 evaluation.
+  </figcaption>
+</figure>
+
+The Ethereum results show that the transferred agents
+broadly follow the major movements of the market,
+while generally remaining below the Buy-and-Hold
+benchmark. This suggests that the learned policy
+captures some transferable structure, but also that
+asset-specific differences limit performance.
+
+#### Litecoin
+
+The second transfer experiment evaluates the same
+Bitcoin-trained CNN-based TD3 agents on Litecoin.
+
+<figure class="ophth-fullwidth-figure">
+  <img
+    src="{{ '/assets/images/misc/crypto/ltc_td3_transfer.png' | relative_url }}"
+    alt="Bitcoin-trained CNN-based TD3 agents evaluated on Litecoin, compared with Litecoin Buy-and-Hold"
+    loading="lazy"
+  >
+  <figcaption>
+    <strong>Cross-asset transfer to Litecoin.</strong>
+    Portfolio trajectories for four Bitcoin-trained
+    CNN-based TD3 agents evaluated on Litecoin,
+    compared with the Litecoin Buy-and-Hold benchmark
+    (black line). Each portfolio begins with a
+    $1,000 investment.
+    Original figure from the 2022 master's manuscript,
+    cross-asset TD3 evaluation.
+  </figcaption>
+</figure>
+
+The Litecoin experiment shows a similar pattern:
+the transferred agents produce consistent trajectories
+that track the broad shape of the market, but still
+finish below the Buy-and-Hold benchmark.
+
+#### Interpretation
+
+These cross-asset experiments extend the project beyond
+Bitcoin and provide a simple test of whether a learned
+cryptocurrency trading policy generalizes across related
+markets.
+
+The results suggest that the CNN-based TD3 agents
+learn behaviors that are at least partially transferable,
+since their trajectories remain stable and follow the
+general direction of the target assets.
+
+At the same time, the gap relative to Buy-and-Hold
+indicates that a policy trained on one cryptocurrency
+does not automatically become optimal on another.
+
+This final experiment illustrates both the
+**promise** and the **limitations** of transferring
+reinforcement-learning strategies across assets.
+
+**Read more:** See the cross-asset TD3 experiments and
+discussion in
+[Section 7.K and the surrounding discussion in the
+2022 master's manuscript](https://github.com/ClarkQTIM/A-Survey-of-Deep-Learning-Architectures-for-Algorithmic-Cryptocurrency-Trading/blob/main/Project%20Manuscript.pdf).
+
 ### Discrete Versus Continuous Decisions
 
 The supervised models and DQN-based agents
