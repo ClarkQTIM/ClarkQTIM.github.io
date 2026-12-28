@@ -75,6 +75,30 @@ $$
 
 where each row represents an hour of market observations.
 
+
+<!-- BTC technical indicator figure -->
+<figure class="ophth-fullwidth-figure">
+  <img
+    src="{{ '/assets/images/misc/crypto/btc_technical_indicators.png' | relative_url }}"
+    alt="Bitcoin price with 20-hour and 50-hour moving averages and RSI from October 2018 through February 2019"
+    loading="lazy"
+  >
+  <figcaption>
+    <strong>Bitcoin price and selected technical indicators,
+    October 2018–February 2019.</strong>
+    Hourly BTC/USD closing prices with 20-hour and 50-hour
+    simple moving averages (top), and the 14-period Relative
+    Strength Index (bottom), including reference levels
+    at 30 and 70.
+    <strong>Newly generated for this website</strong>
+    from the original Bitstamp BTC/USD hourly dataset
+    archived with the 2022 master's project.
+    This visualization was not taken from the manuscript;
+    it illustrates a small selection of the broader
+    101-feature engineering pipeline.
+  </figcaption>
+</figure>
+
 ### Principal Component Analysis
 
 Because the feature matrix contained correlated indicators,
