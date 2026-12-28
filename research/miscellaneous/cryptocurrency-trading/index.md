@@ -99,6 +99,30 @@ observed variance in the original feature matrix.
 The PCA representation was fitted on training data and
 then applied to the validation and testing observations.
 
+
+<!-- BTC PCA explained variance figure -->
+<figure class="ophth-fullwidth-figure">
+
+  <img
+    src="{{ '/assets/images/misc/crypto/btc_pca_explained_variance.png' | relative_url }}"
+    alt="Cumulative explained variance for Bitcoin market features showing that the first 20 principal components capture nearly all observed variance"
+    loading="lazy"
+  >
+
+  <figcaption>
+    <strong>Cumulative explained variance of Bitcoin market features.</strong>
+    The original feature matrix contained 101 variables.
+    The leading 20 principal components captured nearly all
+    the observed variance, motivating a lower-dimensional
+    representation for subsequent modeling.
+    Original figure from Clark,
+    <em>A Survey of Deep Learning Architectures for
+    Algorithmic Cryptocurrency Trading</em>,
+    MS Statistics master's project (2022).
+  </figcaption>
+
+</figure>
+
 ### Prediction Targets
 
 For supervised classification, each hour was labeled
