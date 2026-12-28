@@ -608,6 +608,199 @@ portfolio performance through time.
 and Section 7.H (CNN investing results) in the
 2022 master's manuscript](https://github.com/ClarkQTIM/A-Survey-of-Deep-Learning-Architectures-for-Algorithmic-Cryptocurrency-Trading/blob/main/Project%20Manuscript.pdf).
 
+
+<!-- BTC deep reinforcement learning results -->
+
+### Deep Reinforcement Learning: Learning to Trade
+
+The final algorithm family approaches cryptocurrency
+trading as a **sequential decision-making problem**.
+
+Rather than training a model only to predict whether
+the price will increase or decrease, a reinforcement-learning
+agent interacts with a simulated market. It observes
+the current state, selects an action, receives a reward,
+and learns a trading policy intended to improve
+its cumulative returns.
+
+The project investigated two CNN-based architectures:
+**Dueling Double Deep Q-Networks with Prioritized
+Experience Replay** and **Twin Delayed Deep Deterministic
+Policy Gradient**.
+
+Both incorporate neural feature extraction, but differ
+fundamentally in how they represent and learn
+trading actions.
+
+#### Dueling Double DQN with Prioritized Experience Replay
+
+The first architecture extends Deep Q-Learning with
+three important ideas:
+
+- **Double DQN** separates action selection from action
+  evaluation when calculating learning targets.
+- **Dueling networks** estimate the value of a market
+  state separately from the relative advantage of
+  available actions.
+- **Prioritized Experience Replay** places greater
+  sampling emphasis on informative past experiences
+  during learning.
+
+The defining equation for the dueling architecture is
+
+$$
+\hat Q(s,a)
+=
+\hat V(s)
++
+\left[
+\hat A(s,a)
+-
+\frac{1}{|\mathcal A|}
+\sum_{a' \in \mathcal A}
+\hat A(s,a')
+\right].
+$$
+
+Here, the Q-value of a trading action combines
+the estimated **state value** with the action's
+**relative advantage**.
+
+The resulting agent learns to choose among discrete
+trading actions based on their estimated long-term
+value.
+
+##### Bitcoin Trading Performance — DQN
+
+<figure class="ophth-fullwidth-figure">
+  <img
+    src="{{ '/assets/images/misc/crypto/cnn_dueling_double_dqn.png' | relative_url }}"
+    alt="Four CNN-based Dueling Double DQN agents with prioritized replay compared with Bitcoin Buy-and-Hold in the 2021 test period"
+    loading="lazy"
+  >
+  <figcaption>
+    <strong>CNN-based Dueling Double DQN with
+    Prioritized Experience Replay.</strong>
+    Four independently trained reinforcement-learning
+    agents (colored dashed lines) compared with
+    Buy-and-Hold (black solid line).
+    Each portfolio begins with $1,000 during the
+    principal Bitcoin evaluation period,
+    approximately July–December 2021.
+    Original figure from the 2022 master's manuscript,
+    Section 7.J.
+  </figcaption>
+</figure>
+
+The DQN agents show comparatively similar trading
+trajectories. While they lagged Buy-and-Hold during
+substantial portions of the market's rise, the
+experiments achieved the highest average final
+portfolio value among the investigated architectures
+in the principal Bitcoin evaluation.
+
+**Read more:**
+[Section 6.C.i (DQN architecture and training)
+and Section 7.J (investment results)](https://github.com/ClarkQTIM/A-Survey-of-Deep-Learning-Architectures-for-Algorithmic-Cryptocurrency-Trading/blob/main/Project%20Manuscript.pdf).
+
+#### Twin Delayed Deep Deterministic Policy Gradient
+
+The second reinforcement-learning architecture,
+**TD3**, builds upon deterministic actor-critic
+methods.
+
+Unlike DQN, which selects from a discrete action
+set, TD3 learns a **continuous policy**.
+For this trading problem, continuous actions allow
+the agent to adjust the proportion of capital
+allocated to Bitcoin.
+
+A central feature of TD3 is its use of
+**two critic networks**. A simplified temporal-difference
+target takes the form
+
+$$
+y_t
+=
+r_t
++
+\gamma
+\min_{i \in \{1,2\}}
+Q_{\theta_i'}\left(
+s_{t+1},
+\mu_{\phi'}(s_{t+1})
+\right).
+$$
+
+The two critics estimate the future value of the
+actor's proposed action, and the smaller estimate
+is used to construct the learning target.
+
+This clipped double-Q approach is designed to
+reduce overestimation of action values. The
+full TD3 method additionally includes delayed
+policy updates and target-policy smoothing.
+
+##### Bitcoin Trading Performance — TD3
+
+<figure class="ophth-fullwidth-figure">
+  <img
+    src="{{ '/assets/images/misc/crypto/cnn_td3.png' | relative_url }}"
+    alt="Four CNN-based TD3 agents compared with Bitcoin Buy-and-Hold during the 2021 test period"
+    loading="lazy"
+  >
+  <figcaption>
+    <strong>CNN-based Twin Delayed Deep Deterministic
+    Policy Gradient (TD3).</strong>
+    Four independently trained agents (colored dashed
+    lines) compared with Buy-and-Hold (black solid line).
+    Each portfolio begins with $1,000 during the
+    approximately six-month Bitcoin testing period
+    in 2021.
+    Original figure from the 2022 master's manuscript,
+    Section 7.K.
+  </figcaption>
+</figure>
+
+The TD3 agents exhibit notably consistent trajectories
+across independent training runs, closely tracking many
+of the major movements of the Buy-and-Hold benchmark.
+
+Their ability to make continuous adjustments to
+portfolio allocation distinguishes this approach
+from the discrete Buy/Sell decisions used by DQN.
+
+**Read more:**
+[Section 6.C.ii (TD3 architecture and training)
+and Section 7.K (investment results)](https://github.com/ClarkQTIM/A-Survey-of-Deep-Learning-Architectures-for-Algorithmic-Cryptocurrency-Trading/blob/main/Project%20Manuscript.pdf).
+
+#### Comparing the Reinforcement-Learning Agents
+
+The two architectures demonstrate different strengths.
+
+The CNN-based DQN achieved the **highest average
+ending portfolio value** in the principal Bitcoin
+testing experiment.
+
+However, the CNN-based TD3 was identified in
+the manuscript as the **most promising overall
+architecture**, particularly because its independently
+trained agents produced consistent trajectories
+and its continuous-action framework allowed
+more flexible portfolio allocation.
+
+The comparison illustrates the distinction
+between learning discrete trading decisions
+and learning continuous investment policies.
+
+These findings motivated additional experiments
+examining the agents' behavior on
+**Ethereum and Litecoin**, as well as more recent
+market conditions.
+
+For the full discussion, see
+[Section 8 of the master's manuscript](https://github.com/ClarkQTIM/A-Survey-of-Deep-Learning-Architectures-for-Algorithmic-Cryptocurrency-Trading/blob/main/Project%20Manuscript.pdf).
+
 ### Discrete Versus Continuous Decisions
 
 The supervised models and DQN-based agents
