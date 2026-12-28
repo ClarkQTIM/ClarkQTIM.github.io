@@ -372,6 +372,141 @@ classification performance, but the
 consequences of transforming model outputs
 into sequences of investment decisions.
 
+
+<!-- BTC baseline and SARIMAX results -->
+
+### Baseline Trading Strategies
+
+Before evaluating the trained forecasting and learning
+algorithms, I established two benchmark strategies:
+**Buy-and-Hold** and **random-action trading**.
+
+These benchmarks provide useful points of comparison.
+Buy-and-Hold measures the performance of simply remaining
+invested in Bitcoin, while the random agent illustrates
+portfolio behavior when trading decisions are made
+without a learned forecasting or decision-making model.
+
+#### Buy-and-Hold
+
+The simplest benchmark begins with a **$1,000 investment**
+in Bitcoin and holds that position throughout the testing
+period.
+
+<figure class="ophth-fullwidth-figure">
+  <img
+    src="{{ '/assets/images/misc/crypto/buy_and_hold.png' | relative_url }}"
+    alt="Buy-and-Hold portfolio value for a 1000 dollar Bitcoin investment during the 2021 testing period"
+    loading="lazy"
+  >
+  <figcaption>
+    <strong>Buy-and-Hold benchmark.</strong>
+    Portfolio value of an initial $1,000 investment
+    in Bitcoin over approximately July–December 2021.
+    The strategy remains fully invested throughout
+    the testing period.
+    Original figure from the 2022 master's manuscript,
+    Section 7.A.
+  </figcaption>
+</figure>
+
+#### Random-Action Trading
+
+To contextualize the behavior of learned trading agents,
+I also implemented agents that selected trading actions
+randomly.
+
+Multiple independent trajectories illustrate the
+variability in portfolio performance arising from
+different sequences of trading decisions.
+
+<figure class="ophth-fullwidth-figure">
+  <img
+    src="{{ '/assets/images/misc/crypto/random_agents.png' | relative_url }}"
+    alt="Four random trading agent portfolio trajectories compared with Bitcoin Buy-and-Hold"
+    loading="lazy"
+  >
+  <figcaption>
+    <strong>Random-action trading benchmark.</strong>
+    Four independent random-agent portfolio trajectories
+    compared with Buy-and-Hold over the principal
+    Bitcoin testing period.
+    Each portfolio begins with $1,000.
+    Original figure from the 2022 master's manuscript,
+    Section 7.B.
+  </figcaption>
+</figure>
+
+### Classical Time-Series Forecasting: SARIMAX
+
+Seasonal AutoRegressive Integrated Moving Average with
+eXogenous variables (**SARIMAX**) extends classical
+time-series forecasting by incorporating historical
+dependence, differencing, seasonal patterns, and
+additional explanatory variables.
+
+In this project, SARIMAX served as a classical statistical
+forecasting approach whose predictions could be translated
+into trading decisions.
+
+A general seasonal ARIMAX representation is
+
+$$
+\phi(L)\Phi(L^m)(1-L)^d(1-L^m)^D y_t
+=
+\theta(L)\Theta(L^m)\varepsilon_t
++
+\beta^\top x_t.
+$$
+
+Here:
+
+- \(y_t\) is the time-series response being modeled.
+- \(L\) denotes the lag operator.
+- \(\phi\) and \(\Phi\) describe nonseasonal and seasonal
+  autoregressive dependence.
+- \(\theta\) and \(\Theta\) describe nonseasonal and seasonal
+  moving-average dependence.
+- \(d\) and \(D\) are the nonseasonal and seasonal
+  differencing orders.
+- \(m\) is the seasonal period.
+- \(x_t\) represents additional explanatory variables,
+  with coefficients \(\beta\).
+- \(\varepsilon_t\) represents the model innovations.
+
+The model's forecasts were used to produce trading
+signals, which were then evaluated through the same
+portfolio simulation framework used for the other
+strategies.
+
+<figure class="ophth-fullwidth-figure">
+  <img
+    src="{{ '/assets/images/misc/crypto/sarimax.png' | relative_url }}"
+    alt="SARIMAX trading strategy compared with Buy-and-Hold over the Bitcoin 2021 test period"
+    loading="lazy"
+  >
+  <figcaption>
+    <strong>SARIMAX trading performance.</strong>
+    Portfolio value from an initial $1,000 investment
+    when trading actions follow SARIMAX forecasts
+    (red dashed line), compared with Buy-and-Hold
+    (black solid line), during the approximately
+    six-month Bitcoin test period in 2021.
+    Original figure from the 2022 master's manuscript,
+    Section 7.E.
+  </figcaption>
+</figure>
+
+The SARIMAX experiment provides a reference for
+interpreting the more flexible neural-network and
+reinforcement-learning approaches investigated later
+in the project.
+
+**Read more:** See
+[Section 4.A.ii (SARIMAX mathematical primer),
+Section 6.A.ii (model training), and Section 7.E
+(investment results) in the master's manuscript](https://github.com/ClarkQTIM/A-Survey-of-Deep-Learning-Architectures-for-Algorithmic-Cryptocurrency-Trading/blob/main/Project%20Manuscript.pdf).
+
 ### Discrete Versus Continuous Decisions
 
 The supervised models and DQN-based agents
